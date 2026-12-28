@@ -1,5 +1,9 @@
 @extends('layouts.app_base_horizontal')
 @section('content')
+@php
+   // keep the filters when sorting by a column
+   $listFilterQuery = http_build_query(request()->only(['ft_country', 'ft_plan', 'ft_continue']));
+@endphp
 <style>
    /* Match Bootstrap's form-select-sm */
    .choices__inner {
@@ -134,6 +138,9 @@
                         </div>
                      </div>
                      @endif
+                     @if (!empty($showListFilters))
+                     @include('patients.partials.list-filters', ['filterCol' => 'col-md-3'])
+                     @endif
                      <div class="col-md-3 mb-3">
                         <div class="row align-items-center g-3">
                            <div class="col-12">
@@ -165,36 +172,40 @@
                               <th scope="col"><a href="javascript:void(0);">ID</a></th>
                               @if (Auth::user()->role != 'doctor' && Auth::user()->role != 'lab')
                               <th scope="col"><a
-                                 href="{{ url()->current() }}?search={{@$_GET['search']}}&doctor={{@$_GET['doctor']}}&orderBy={{ @$_GET['orderBy'] == 'asc' ? 'desc' : 'asc' }}&col=u.first_name">Doctor</a>
+                                 href="{{ url()->current() }}?search={{@$_GET['search']}}&doctor={{@$_GET['doctor']}}&{{ $listFilterQuery }}&orderBy={{ @$_GET['orderBy'] == 'asc' ? 'desc' : 'asc' }}&col=u.first_name">Doctor</a>
                               </th>
                               @endif
                               <th scope="col"><a
-                                 href="{{ url()->current() }}?search={{@$_GET['search']}}&doctor={{@$_GET['doctor']}}&orderBy={{ @$_GET['orderBy'] == 'asc' ? 'desc' : 'asc' }}&col=p.last_name">Last
+                                 href="{{ url()->current() }}?search={{@$_GET['search']}}&doctor={{@$_GET['doctor']}}&{{ $listFilterQuery }}&orderBy={{ @$_GET['orderBy'] == 'asc' ? 'desc' : 'asc' }}&col=p.last_name">Last
                                  Name</a>
                               </th>
                               <th scope="col"><a
-                                 href="{{ url()->current() }}?search={{@$_GET['search']}}&doctor={{@$_GET['doctor']}}&orderBy={{ @$_GET['orderBy'] == 'asc' ? 'desc' : 'asc' }}&col=p.first_name">First
+                                 href="{{ url()->current() }}?search={{@$_GET['search']}}&doctor={{@$_GET['doctor']}}&{{ $listFilterQuery }}&orderBy={{ @$_GET['orderBy'] == 'asc' ? 'desc' : 'asc' }}&col=p.first_name">First
                                  Name</a>
                               </th>
                               <th scope="col"><a
-                                 href="{{ url()->current() }}?search={{@$_GET['search']}}&doctor={{@$_GET['doctor']}}&orderBy={{ @$_GET['orderBy'] == 'asc' ? 'desc' : 'asc' }}&col=p.dob">Birth
+                                 href="{{ url()->current() }}?search={{@$_GET['search']}}&doctor={{@$_GET['doctor']}}&{{ $listFilterQuery }}&orderBy={{ @$_GET['orderBy'] == 'asc' ? 'desc' : 'asc' }}&col=p.dob">Birth
                                  Date</a>
                               </th>
                               <th scope="col"><a
                                  href="javascript:void(0);">Package</a></th>
+                              @if (!empty($showListFilters))
+                              <th scope="col">Country</th>
+                              <th scope="col">Treatment Plan</th>
+                              @endif
                               {{--
                               <th scope="col">Lab</th>
                               <th scope="col">Treatment Plan</th>
                               --}}
                               <th scope="col"><a
-                                 href="{{ url()->current() }}?search={{@$_GET['search']}}&doctor={{@$_GET['doctor']}}&orderBy={{ @$_GET['orderBy'] == 'asc' ? 'desc' : 'asc' }}&col=tp.status">Status</a>
+                                 href="{{ url()->current() }}?search={{@$_GET['search']}}&doctor={{@$_GET['doctor']}}&{{ $listFilterQuery }}&orderBy={{ @$_GET['orderBy'] == 'asc' ? 'desc' : 'asc' }}&col=tp.status">Status</a>
                               </th>
                               <th scope="col"><a
-                                 href="{{ url()->current() }}?search={{@$_GET['search']}}&doctor={{@$_GET['doctor']}}&orderBy={{ @$_GET['orderBy'] == 'asc' ? 'desc' : 'asc' }}&col=tp.cancellation_date">Due
+                                 href="{{ url()->current() }}?search={{@$_GET['search']}}&doctor={{@$_GET['doctor']}}&{{ $listFilterQuery }}&orderBy={{ @$_GET['orderBy'] == 'asc' ? 'desc' : 'asc' }}&col=tp.cancellation_date">Due
                                  Date</a>
                               </th>
                               <th scope="col"><a
-                                 href="{{ url()->current() }}?search={{@$_GET['search']}}&doctor={{@$_GET['doctor']}}&orderBy={{ @$_GET['orderBy'] == 'asc' ? 'desc' : 'asc' }}&col=tp.setup_approval_date">Setup
+                                 href="{{ url()->current() }}?search={{@$_GET['search']}}&doctor={{@$_GET['doctor']}}&{{ $listFilterQuery }}&orderBy={{ @$_GET['orderBy'] == 'asc' ? 'desc' : 'asc' }}&col=tp.setup_approval_date">Setup
                                  Approval Date</a>
                               </th>
                               @if(Auth::user()->role == 'staff' || Auth::user()->role == 'superadmin')
@@ -234,6 +245,10 @@
                                  <span class="badge fw-semi-bold rounded-pill status badge-soft-primary">Select</span>
                                  @endif
                               </td>
+                              @if (!empty($showListFilters))
+                              <td class="text-nowrap">{{ $patient->country }}</td>
+                              <td class="text-nowrap">{!! $planBadges[$patient->id] !!}</td>
+                              @endif
                               {{--
                               <td class="text-nowrap">{{ @$patient->lab_first_name . ' ' . @$patient->lab_last_name }}
                               </td>

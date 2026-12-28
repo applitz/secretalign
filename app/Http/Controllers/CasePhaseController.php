@@ -201,7 +201,7 @@ class CasePhaseController extends Controller
             // $task = (new TaskService($treatment_plan->id));
             $latest = DB::table('tasks')->insert([
                 "treatment_plan_id" => $treatment_plan->id,
-                "task" => 'Continue an old case',
+                "task" => \App\Support\PatientListFilters::CONTINUE_TASK,
                 "type" => 'staff',
                 "user_id" => null,
                 "status" => "pending",

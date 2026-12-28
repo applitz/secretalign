@@ -18,6 +18,9 @@ var Patients = function() {
                     d.status = $('#statuChooser').val(); // Match: select id="statuChooser"
                     d.date = $('#CRMDateRange').val(); // Match: input id="CRMDateRange"
                     d.case_holder = $('#ft_case_holder').val(); // Match: input id="ft_case_holder"
+                    d.ft_country = $('#ft_country').val();
+                    d.ft_plan = $('#ft_plan').val();
+                    d.ft_continue = $('#ft_continue').val();
                 },
 
             },
@@ -32,6 +35,7 @@ var Patients = function() {
                 { 'title': 'Treatment Type', "data": "treatment_type", orderable: false, searchable: false },
                 { 'title': 'Setup Type', "data": "setup_type",  className: "wrap-two-lines", orderable: false, searchable: false },
                 { 'title': 'Package', "data": "package", orderable: false, searchable: false },
+                { 'title': 'Treatment Plan', "data": "plan", orderable: false, searchable: false },
                 { 'title': 'Status', "data": "status", orderable: false, searchable: false },
                 { 'title': 'Case Holder', "data": "case_holder", orderable: false, searchable: false },
                 { 'title': 'Due Date', "data": "due_date", orderable: false, searchable: false },
@@ -66,6 +70,7 @@ var Patients = function() {
             $('#statuChooser').val('').trigger('change'); // If using a plugin like Select2 or Choices.js
             $('#ft_case_holder').val('').trigger('change'); // If using a plugin like Select2 or Choices.js
             $('#ft_doctor').val('').trigger('change'); // If using a plugin like Select2 or Choices.js
+            $('#ft_country, #ft_plan, #ft_continue').val('all').trigger('change');
             $('#ft_search').val('');
 
             // Reload the DataTable

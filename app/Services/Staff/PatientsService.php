@@ -3,6 +3,7 @@
 namespace App\Services\Staff;
 
 use App\Services\CommonFunction;
+use App\Support\PatientListFilters;
 use App\Models\Patients;
 use App\Models\Patients_treatment_plans;
 use Illuminate\Support\Facades\Auth;
@@ -99,6 +100,9 @@ class PatientsService extends CommonFunction
                 }
             });
         }
+        // Country, treatment plan, continue treatment
+        PatientListFilters::apply($query, $request);
+
         // Total count before pagination
         $total = $query->count();
 
@@ -144,6 +148,7 @@ class PatientsService extends CommonFunction
             'data' => [],
         ];
         $hashids = new Hashids();
+        $planBadges = PatientListFilters::planBadges($patientsLists);
         foreach ($patientsLists as $patient) {
             if ($patient->recommended_advisor) {
                 $advisor = '<div class="dropdown font-sans-serif btn-reveal-trigger">
@@ -190,6 +195,7 @@ class PatientsService extends CommonFunction
                 'case_overview' => '<a class="badge  badge-soft-primary text-600 btn-sm btn-reveal-sm transition-none" href="' . url('/patient/case-overview/' . $hashids->encode($patient->treatment_plan)) . '"
                                 data-boundary="viewport" aria-haspopup="true" aria-expanded="false">Case Overview</a>',
                 'case_holder' => $case_holder,
+                'plan' => $planBadges[$patient->id],
                 'treatment_checklist' => $patient->treatment_checklist ? '<a class="badge  badge-soft-primary text-600 btn-sm btn-reveal-sm transition-none" href="' . url('/staff/treatment/preview/' . $hashids->encode($patient->treatment_checklist)) . '"
                                 data-boundary="viewport" aria-haspopup="true" aria-expanded="false">Checklist Preview</a>' : "NA",
             ];

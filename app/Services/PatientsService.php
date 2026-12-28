@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Services\CommonFunction;
+use App\Support\PatientListFilters;
 use App\Models\Patients;
 use App\Models\Patients_treatment_plans;
 use Illuminate\Support\Facades\Auth;
@@ -103,6 +104,9 @@ class PatientsService extends CommonFunction
                 }
             });
         }
+        // Treatment plan, continue treatment
+        PatientListFilters::apply($query, $request);
+
         // Total count before pagination
         $total = $query->count();
 
@@ -143,6 +147,7 @@ class PatientsService extends CommonFunction
             'data' => [],
         ];
 
+        $planBadges = PatientListFilters::planBadges($patientsLists);
         foreach ($patientsLists as $patient) {
             $loopIndex = $sr_no;
             // Continue Treatment logic
@@ -202,6 +207,7 @@ class PatientsService extends CommonFunction
                 'case_overview' => $caseOverview,
                 'continue_treatment' => $continueTreatment,
                 'case_holder' => $case_holder,
+                'plan' => $planBadges[$patient->id],
                 'request_new_plan' => ($patient->status == 'Shipped' && checkForRequestNewPlan($patient->id))
                     ? '<form method="POST" action="' . url('/patient/treatment-plan/request') . '" id="request-plan-' . $patient->id . '">
                                         <input type="hidden" name="_token" value="' . csrf_token() . '">

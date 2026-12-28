@@ -3,6 +3,7 @@
 namespace App\Services\Superadmin;
 
 use App\Services\CommonFunction;
+use App\Support\PatientListFilters;
 use App\Models\Patients;
 use App\Models\PatientTreatmentPlan;
 use App\Models\Patients_treatment_plans;
@@ -97,6 +98,9 @@ class PatientsService extends CommonFunction
                 }
             });
         }
+        // Country, treatment plan, continue treatment
+        PatientListFilters::apply($query, $request);
+
         // Total count before pagination
         $total = $query->count();
 
@@ -118,6 +122,7 @@ class PatientsService extends CommonFunction
                 'tp.setup_approval_date',
                 'tp.recommended_advisor',
                 DB::raw("CONCAT(u.first_name, ' ', u.last_name) as user_full_name"),
+                'u.country',
                 'l.first_name as lab_first_name',
                 'l.last_name as lab_last_name'
             )
@@ -135,6 +140,7 @@ class PatientsService extends CommonFunction
             'data' => [],
         ];
         $hashids = new Hashids();
+        $planBadges = PatientListFilters::planBadges($patientsLists);
         foreach ($patientsLists as $patient) {
 
             if ($patient->recommended_advisor) {
@@ -222,6 +228,7 @@ class PatientsService extends CommonFunction
 
                 'patientId' => $hashids->encode($patient->id),
                 'doctor' => $patient->user_full_name,
+                'country' => e($patient->country),
                 'last_name' => $patient->last_name,
                 'first_name' => $patient->first_name,
                 'dob' => date_formate($patient->dob),
@@ -241,6 +248,7 @@ class PatientsService extends CommonFunction
                 'case_overview' => '<a class="badge  badge-soft-primary text-600 btn-sm btn-reveal-sm transition-none" href="' . url('/patient/case-overview/' . $hashids->encode($patient->treatment_plan)) . '"
                                 data-boundary="viewport" aria-haspopup="true" aria-expanded="false">Case Overview</a>',
                 'case_holder' => $case_holder,
+                'plan' => $planBadges[$patient->id],
                 'action' => '<a class="btn p-0 ms-2 delete" data-id="' . $patient->id . '" data-name="' . htmlspecialchars($patient->last_name . ' ' . $patient->first_name) . '"
                             href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top"
                             title="Delete" aria-label="Delete"><i class="fas fa-trash-alt"></i></a>' . $expiredHtml . $changeStatusHtml. $changeCaseHolderHtml. $changePlanHtml. $timelinehtml,

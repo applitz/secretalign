@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\View;
 use Hashids\Hashids;
+use App\Support\PatientListFilters;
 
 class ManagePatient extends Controller
 {
@@ -224,6 +225,8 @@ class ManagePatient extends Controller
             return view("patients.view_patients", compact("patients", "doctors"));
         }
 
+        // Country, treatment plan, continue treatment
+        $showListFilters = in_array(Auth::user()->role, ['rep', 'admin', 'superadmin', 'staff']);
         $patients = DB::table('patients as p')
 
             ->where($whereClauses)
@@ -257,6 +260,7 @@ class ManagePatient extends Controller
                         }
                 }
             })
+            ->when($showListFilters, fn ($query) => PatientListFilters::apply($query, $request))
             ->select(
                 'p.*',
                 'tp.is_submitted',
@@ -271,6 +275,7 @@ class ManagePatient extends Controller
                 "tp.cancellation_date",
                 "tp.setup_approval_date",
                 "tp.recommended_advisor",
+                "u.country",
                 "l.first_name as lab_first_name",
                 "l.last_name as lab_last_name",
             )
@@ -310,7 +315,8 @@ class ManagePatient extends Controller
         })->where('is_continue', true)->count();
 
        $statusOptions->push('Continuing Treatment ('.$count.')');
-        return view("patients.view_patients", compact("patients", "doctors", "statusOptions"));
+        $planBadges = $showListFilters ? PatientListFilters::planBadges($patients->items()) : [];
+        return view("patients.view_patients", compact("patients", "doctors", "statusOptions", "showListFilters", "planBadges"));
     }
     public function under_process(Request $request)
     {

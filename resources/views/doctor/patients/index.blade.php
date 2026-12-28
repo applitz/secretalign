@@ -73,6 +73,8 @@
                             </div>
                         </div>
 
+                        @include('patients.partials.list-filters')
+
                         <div class="col-md-2 mb-3">
                             <div class="row align-items-center g-3">
                             <div class="col-12">
