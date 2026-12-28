@@ -48,7 +48,7 @@ $lowerSize = [
 
 @endphp
 <div class="row">
-    <div style="margin:auto;">
+    <div class="tooth-sign-chart" style="margin:auto;">
         {{-- UPPER ARC --}}
         <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
 

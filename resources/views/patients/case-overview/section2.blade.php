@@ -41,7 +41,7 @@ $lowerSize = [
 
 @endphp
 <div class="row">
-    <div style="margin:auto;">
+    <div class="tooth-sign-chart" style="margin:auto;">
         {{-- UPPER ARC --}}
 
 
@@ -105,6 +105,7 @@ $lowerSize = [
                     @if($img)
                     <img id="{{ $id }}"
                         class="choose-tooth"
+                        {{ $unerupted_teeth ? 'data-tooth-missing' : '' }} {{ $pontic ? 'data-tooth-pontic' : '' }}
                         src="{{ asset($img) }}"
                         style="width:{{$upperSize[$id]}}; height:{{$upperSize[$id]}}; margin:5px 0; {{ (($unerupted_teeth && !$pontic) || $bridge )? "opacity:0" : "" }}">
                     @endif
@@ -145,6 +146,7 @@ $lowerSize = [
                 <div style="position:relative; display:inline-block;">
                     <img id="{{ $id }}"
                         class="choose-tooth"
+                        {{ $unerupted_teeth ? 'data-tooth-missing' : '' }} {{ $pontic ? 'data-tooth-pontic' : '' }}
                         src="{{ asset($img) }}"
                         style="width:{{$lowerSize[$id]}}; height:{{$lowerSize[$id]}}; margin:5px 0; {{ (($unerupted_teeth && !$pontic) || $bridge ) ? "opacity:0" : "" }}">
                     @if($bridge)

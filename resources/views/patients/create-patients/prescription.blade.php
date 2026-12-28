@@ -516,7 +516,7 @@
                                                 @php $numberOfelementsInner++; @endphp
                                             @endif
 
-                                            @if($power_arm_attachment_outer)
+                                            @if($power_arm_attachment_inner)
                                                 <img src="{{ asset('public/assets/tooth/png/Power-Arm-Attachment-lower.webp') }}" class="power-arm-attachment-overlay" data-side="lower" style="position: absolute; width: 15px; height: 25px; left: 50%; transform: translateX(-50%); z-index: 11; bottom: {{ $numberOfelementsInner == 1 ? '-25px' : ($numberOfelementsInner == 2 ? '-60px' : '-90px') }}">
                                                 @php $numberOfelementsInner++; @endphp
                                             @endif
@@ -597,36 +597,36 @@
 
                                                 {{-- Inner Start --}}
                                                 @if($power_ridge_inner)
-                                                    <img src="{{ asset('public/assets/tooth/png/Power-Ridge.webp') }}" class="power-ridge-overlay" data-side="lower" style="position: absolute; width: 30px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 12; bottom: {{ $lowerNumberOfelementsInner == 1 ? '-25px' : ($lowerNumberOfelementsInner == 2 ? '-60px' : '-90px') }}">
+                                                    <img src="{{ asset('public/assets/tooth/png/Power-Ridge.webp') }}" class="power-ridge-overlay" data-side="lower" style="position: absolute; width: 30px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 12; top: {{ $lowerNumberOfelementsInner == 1 ? '-25px' : ($lowerNumberOfelementsInner == 2 ? '-60px' : '-90px') }}">
                                                     @php $lowerNumberOfelementsInner++; @endphp
                                                 @endif
 
-                                                @if($power_arm_attachment_outer)
-                                                    <img src="{{ asset('public/assets/tooth/png/Power-Arm-Attachment-lower.webp') }}" class="power-arm-attachment-overlay" data-side="lower" style="position: absolute; width: 15px; height: 25px; left: 50%; transform: translateX(-50%); z-index: 11; bottom: {{ $lowerNumberOfelementsInner == 1 ? '-25px' : ($lowerNumberOfelementsInner == 2 ? '-60px' : '-90px') }}">
+                                                @if($power_arm_attachment_inner)
+                                                    <img src="{{ asset('public/assets/tooth/png/Power-Arm-Attachment.webp') }}" class="power-arm-attachment-overlay" data-side="lower" style="position: absolute; width: 15px; height: 25px; left: 50%; transform: translateX(-50%); z-index: 11; top: {{ $lowerNumberOfelementsInner == 1 ? '-25px' : ($lowerNumberOfelementsInner == 2 ? '-60px' : '-90px') }}">
                                                     @php $lowerNumberOfelementsInner++; @endphp
                                                 @endif
 
                                                 @if($buttonInner)
-                                                    <img src="{{ asset('public/assets/tooth/png/Button.webp') }}" class="button-overlay" data-side="lower" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; bottom: {{ $lowerNumberOfelementsInner == 1 ? '-25px' : ($lowerNumberOfelementsInner == 2 ? '-60px' : '-90px') }}">
+                                                    <img src="{{ asset('public/assets/tooth/png/Button.webp') }}" class="button-overlay" data-side="lower" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; top: {{ $lowerNumberOfelementsInner == 1 ? '-25px' : ($lowerNumberOfelementsInner == 2 ? '-60px' : '-90px') }}">
                                                     @php $lowerNumberOfelementsInner++; @endphp
                                                 @endif
 
                                                 @if($precisionCutInner)
                                                     @if($id >=17 && $id <= 24)
-                                                        <img src="{{ asset('public/assets/tooth/png/precisioncut-LR.webp') }}" class="precision-overlay" data-side="lower" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; bottom: {{ $lowerNumberOfelementsInner == 1 ? '-25px' : ($lowerNumberOfelementsInner == 2 ? '-60px' : '-90px') }}">
+                                                        <img src="{{ asset('public/assets/tooth/png/precisioncut-UR.webp') }}" class="precision-overlay" data-side="lower" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; top: {{ $lowerNumberOfelementsInner == 1 ? '-25px' : ($lowerNumberOfelementsInner == 2 ? '-60px' : '-90px') }}">
                                                         @php $lowerNumberOfelementsInner++; @endphp
                                                     @else
-                                                        <img src="{{ asset('public/assets/tooth/png/precisioncut-LL.webp') }}" class="precision-overlay" data-side="lower" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; bottom: {{ $lowerNumberOfelementsInner == 1 ? '-25px' : ($lowerNumberOfelementsInner == 2 ? '-60px' : '-90px') }}">
+                                                        <img src="{{ asset('public/assets/tooth/png/precisioncut-UL.webp') }}" class="precision-overlay" data-side="lower" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; top: {{ $lowerNumberOfelementsInner == 1 ? '-25px' : ($lowerNumberOfelementsInner == 2 ? '-60px' : '-90px') }}">
                                                         @php $lowerNumberOfelementsInner++; @endphp
                                                     @endif
                                                 @endif
 
                                                 @if($ihookInner)
                                                     @if($id >=17 && $id <= 24)
-                                                        <img src="{{ asset('public/assets/tooth/png/I-hook-LR.webp') }}" class="i-hook-overlay" data-side="lower" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; bottom: {{ $lowerNumberOfelementsInner == 1 ? '-25px' : ($lowerNumberOfelementsInner == 2 ? '-60px' : '-90px') }}">
+                                                        <img src="{{ asset('public/assets/tooth/png/I-hook-UR.webp') }}" class="i-hook-overlay" data-side="lower" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; top: {{ $lowerNumberOfelementsInner == 1 ? '-25px' : ($lowerNumberOfelementsInner == 2 ? '-60px' : '-90px') }}">
                                                         @php $lowerNumberOfelementsInner++; @endphp
                                                     @else
-                                                        <img src="{{ asset('public/assets/tooth/png/I-hook-LL.webp') }}" class="i-hook-overlay" data-side="lower" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; bottom: {{ $lowerNumberOfelementsInner == 1 ? '-25px' : ($lowerNumberOfelementsInner == 2 ? '-60px' : '-90px') }}">
+                                                        <img src="{{ asset('public/assets/tooth/png/I-hook-UL.webp') }}" class="i-hook-overlay" data-side="lower" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; top: {{ $lowerNumberOfelementsInner == 1 ? '-25px' : ($lowerNumberOfelementsInner == 2 ? '-60px' : '-90px') }}">
                                                         @php $lowerNumberOfelementsInner++; @endphp
                                                     @endif
                                                 @endif
@@ -635,34 +635,34 @@
                                                 {{-- upper side overlays --}}
                                                     {{-- 3. Power Ridge (upper) --}}
                                                     @if($power_ridge_outer)
-                                                        <img src="{{ asset('public/assets/tooth/png/Power-Ridge.webp') }}" class="power-ridge-overlay" data-side="upper" style="position: absolute; width: 30px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 12; top: {{ $lowerNumberOfelementsOuter == 1 ? '-25px' : ($lowerNumberOfelementsOuter == 2 ? '-60px' : '-90px') }};">
+                                                        <img src="{{ asset('public/assets/tooth/png/Power-Ridge.webp') }}" class="power-ridge-overlay" data-side="upper" style="position: absolute; width: 30px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 12; bottom: {{ $lowerNumberOfelementsOuter == 1 ? '-25px' : ($lowerNumberOfelementsOuter == 2 ? '-60px' : '-90px') }};">
                                                         @php $lowerNumberOfelementsOuter++; @endphp
                                                     @endif
 
                                                     {{-- 2. Power Arm Attachment (upper) --}}
                                                     @if($power_arm_attachment_outer)
-                                                        <img src="{{ asset('public/assets/tooth/png/Power-Arm-Attachment.webp') }}" class="power-arm-attachment-overlay" data-side="upper" style="position: absolute; width: 15px; height: 25px; left: 50%; transform: translateX(-50%); z-index: 11; top: {{ $lowerNumberOfelementsOuter == 1 ? '-25px' : ($lowerNumberOfelementsOuter == 2 ? '-60px' : '-90px') }};">
+                                                        <img src="{{ asset('public/assets/tooth/png/Power-Arm-Attachment-lower.webp') }}" class="power-arm-attachment-overlay" data-side="upper" style="position: absolute; width: 15px; height: 25px; left: 50%; transform: translateX(-50%); z-index: 11; bottom: {{ $lowerNumberOfelementsOuter == 1 ? '-25px' : ($lowerNumberOfelementsOuter == 2 ? '-60px' : '-90px') }};">
                                                         @php $lowerNumberOfelementsOuter++; @endphp
                                                     @endif
 
                                                     {{-- 1. Show only one of Button Cutout, Precision Cut, I-Hook (upper) --}}
                                                     @if($buttonOuter)
-                                                        <img src="{{ asset('public/assets/tooth/png/Button.webp') }}" class="button-overlay" data-side="upper" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; top: {{ $lowerNumberOfelementsOuter == 1 ? '-25px' : ($lowerNumberOfelementsOuter == 2 ? '-60px' : '-90px') }};">
+                                                        <img src="{{ asset('public/assets/tooth/png/Button.webp') }}" class="button-overlay" data-side="upper" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; bottom: {{ $lowerNumberOfelementsOuter == 1 ? '-25px' : ($lowerNumberOfelementsOuter == 2 ? '-60px' : '-90px') }};">
                                                         @php $lowerNumberOfelementsOuter++; @endphp
                                                     @elseif($precision_cut_outer)
                                                         @if($id >=17 && $id <= 24)
-                                                            <img src="{{ asset('public/assets/tooth/png/precisioncut-UR.webp') }}" class="precision-overlay" data-side="upper" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; top: {{ $lowerNumberOfelementsOuter == 1 ? '-25px' : ($lowerNumberOfelementsOuter == 2 ? '-60px' : '-90px') }};" alt="precisioncut Outer">
+                                                            <img src="{{ asset('public/assets/tooth/png/precisioncut-LR.webp') }}" class="precision-overlay" data-side="upper" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; bottom: {{ $lowerNumberOfelementsOuter == 1 ? '-25px' : ($lowerNumberOfelementsOuter == 2 ? '-60px' : '-90px') }};" alt="precisioncut Outer">
                                                             @php $lowerNumberOfelementsOuter++; @endphp
                                                         @else
-                                                            <img src="{{ asset('public/assets/tooth/png/precisioncut-UL.webp') }}" class="precision-overlay" data-side="upper" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; top: {{ $lowerNumberOfelementsOuter == 1 ? '-25px' : ($lowerNumberOfelementsOuter == 2 ? '-60px' : '-90px') }};" alt="precisioncut Outer">
+                                                            <img src="{{ asset('public/assets/tooth/png/precisioncut-LL.webp') }}" class="precision-overlay" data-side="upper" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; bottom: {{ $lowerNumberOfelementsOuter == 1 ? '-25px' : ($lowerNumberOfelementsOuter == 2 ? '-60px' : '-90px') }};" alt="precisioncut Outer">
                                                             @php $lowerNumberOfelementsOuter++; @endphp
                                                         @endif
                                                     @elseif($ihookOuter)
                                                         @if($id >=17 && $id <= 24)
-                                                            <img src="{{ asset('public/assets/tooth/png/I-hook-UR.webp') }}" class="i-hook-overlay" data-side="upper" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; top: {{ $lowerNumberOfelementsOuter == 1 ? '-25px' : ($lowerNumberOfelementsOuter == 2 ? '-60px' : '-90px') }};">
+                                                            <img src="{{ asset('public/assets/tooth/png/I-hook-LR.webp') }}" class="i-hook-overlay" data-side="upper" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; bottom: {{ $lowerNumberOfelementsOuter == 1 ? '-25px' : ($lowerNumberOfelementsOuter == 2 ? '-60px' : '-90px') }};">
                                                             @php $lowerNumberOfelementsOuter++; @endphp
                                                         @else
-                                                            <img src="{{ asset('public/assets/tooth/png/I-hook-UL.webp') }}" class="i-hook-overlay" data-side="upper" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; top: {{ $lowerNumberOfelementsOuter == 1 ? '-25px' : ($lowerNumberOfelementsOuter == 2 ? '-60px' : '-90px') }};">
+                                                            <img src="{{ asset('public/assets/tooth/png/I-hook-LL.webp') }}" class="i-hook-overlay" data-side="upper" style="position: absolute; width: 20px; height: 20px; left: 50%; transform: translateX(-50%); z-index: 10; bottom: {{ $lowerNumberOfelementsOuter == 1 ? '-25px' : ($lowerNumberOfelementsOuter == 2 ? '-60px' : '-90px') }};">
                                                             @php $lowerNumberOfelementsOuter++; @endphp
                                                         @endif
                                                     @endif
@@ -2208,7 +2208,7 @@
                                                 <div class="tooth-wrapper-2" style="position: relative; display: inline-block;">
                                                 @endif
 
-                                                <img id="{{ $id }}" class="choose-tooth-section-2" data-id="{{ $id }}"  data-image="{{ $tooth }}.webp" src="{{ asset($img2) }}" style="vertical-align: baseline;height: {{ $upperSize[$id] }};width: {{ $upperSize[$id] }}; margin-top: 10px; margin-bottom: 5px; {{ ($unerupted_teeth && !$pontic)  ? 'opacity:0' : ''}}">
+                                                <img id="{{ $id }}" class="choose-tooth-section-2" data-id="{{ $id }}"  data-image="{{ $tooth }}.webp" @if($unerupted_teeth) data-section2-missing="1" @endif @if($pontic || $bridge) data-section2-special="{{ $pontic ? 'pontic' : 'bridge' }}" @endif src="{{ asset($img2) }}" style="vertical-align: baseline;height: {{ $upperSize[$id] }};width: {{ $upperSize[$id] }}; margin-top: 10px; margin-bottom: 5px; {{ ($unerupted_teeth && !$pontic)  ? 'opacity:0' : ''}}">
 
                                                 @if($selected2)
                                                     @php
@@ -2272,7 +2272,7 @@
                                                 @if($selected2)
                                                     <div class="tooth-wrapper-2" style="position: relative; display: inline-block;">
                                                 @endif
-                                                <img id="{{ $id }}" class="choose-tooth-section-2" data-id="{{ $id }}"  data-image="{{ $tooth }}.webp" src="{{ asset($img2) }}" style="vertical-align: baseline;height: {{ $lowerSize[$id] }};width: {{ $lowerSize[$id] }}; margin-bottom: 5px; {{ ($unerupted_teeth && !$pontic)  ? 'opacity:0' : ''}}">
+                                                <img id="{{ $id }}" class="choose-tooth-section-2" data-id="{{ $id }}"  data-image="{{ $tooth }}.webp" @if($unerupted_teeth) data-section2-missing="1" @endif @if($pontic || $bridge) data-section2-special="{{ $pontic ? 'pontic' : 'bridge' }}" @endif src="{{ asset($img2) }}" style="vertical-align: baseline;height: {{ $lowerSize[$id] }};width: {{ $lowerSize[$id] }}; margin-bottom: 5px; {{ ($unerupted_teeth && !$pontic)  ? 'opacity:0' : ''}}">
                                                 @if($selected2)
                                                     @php
                                                         $numberOfelementsSectionLower2 = 1;
@@ -2284,17 +2284,17 @@
                                                     @endif
 
                                                     @if($extracted_teeth)
-                                                        <img class="section2-overlay extracted-overlay" src="{{ asset('public/assets/tooth/png/extracted.webp ') }}" alt="extracted" data-side="upper" style="object-fit: contain; position: absolute; left: 50%; width: 22px; height: 22px; transform: translateX(-50%); z-index: 10; pointer-events: none; bottom: {{ $numberOfelementsSectionLower2 == 1 ? '-16px' : ($numberOfelementsSectionLower2 == 2 ? '-46px' : ($numberOfelementsSectionLower2 == 3 ? '-74px' : '-102px')) }} ;">
+                                                        <img class="section2-overlay extracted-overlay" src="{{ asset('public/assets/tooth/png/extracted.webp ') }}" alt="extracted" data-side="lower" style="object-fit: contain; position: absolute; left: 50%; width: 22px; height: 22px; transform: translateX(-50%); z-index: 10; pointer-events: none; bottom: {{ $numberOfelementsSectionLower2 == 1 ? '-16px' : ($numberOfelementsSectionLower2 == 2 ? '-46px' : ($numberOfelementsSectionLower2 == 3 ? '-74px' : '-102px')) }} ;">
                                                         @php $numberOfelementsSectionLower2++; @endphp
                                                     @endif
 
                                                     @if($tooth_movement_restrictions)
-                                                        <img class="section2-overlay movement-overlay" src="{{ asset('public/assets/tooth/png/movement.webp ') }}" alt="movement" data-side="upper" style="object-fit: contain; position: absolute; left: 50%; width: 22px; height: 22px; transform: translateX(-50%); z-index: 10; pointer-events: none; bottom: {{ $numberOfelementsSectionLower2 == 1 ? '-16px' : ($numberOfelementsSectionLower2 == 2 ? '-46px' : ($numberOfelementsSectionLower2 == 3 ? '-74px' : '-102px')) }} ;">
+                                                        <img class="section2-overlay movement-overlay" src="{{ asset('public/assets/tooth/png/movement.webp ') }}" alt="movement" data-side="lower" style="object-fit: contain; position: absolute; left: 50%; width: 22px; height: 22px; transform: translateX(-50%); z-index: 10; pointer-events: none; bottom: {{ $numberOfelementsSectionLower2 == 1 ? '-16px' : ($numberOfelementsSectionLower2 == 2 ? '-46px' : ($numberOfelementsSectionLower2 == 3 ? '-74px' : '-102px')) }} ;">
                                                         @php $numberOfelementsSectionLower2++; @endphp
                                                     @endif
 
                                                     @if($bridge)
-                                                        <img class="section2-overlay bridge-overlay" src="{{ asset('public/assets/tooth/png/Bridge.webp') }}" alt="bridge" data-side="upper" style="position: absolute; left: 50%; width: 44px; height: 24px; transform: translateX(-50%); z-index: 11; pointer-events: none; object-fit: contain; bottom: {{ $numberOfelementsSectionLower2 == 1 ? '-16px' : ($numberOfelementsSectionLower2 == 2 ? '-46px' : ($numberOfelementsSectionLower2 == 3 ? '-74px' : '-102px')) }} ;">
+                                                        <img class="section2-overlay bridge-overlay" src="{{ asset('public/assets/tooth/png/Bridge.webp') }}" alt="bridge" data-side="lower" style="position: absolute; left: 50%; width: 44px; height: 24px; transform: translateX(-50%); z-index: 11; pointer-events: none; object-fit: contain; bottom: {{ $numberOfelementsSectionLower2 == 1 ? '-16px' : ($numberOfelementsSectionLower2 == 2 ? '-46px' : ($numberOfelementsSectionLower2 == 3 ? '-74px' : '-102px')) }} ;">
                                                         @php $numberOfelementsSectionLower2++; @endphp
                                                     @endif
 

@@ -1233,6 +1233,7 @@
     </script>
     <script src="{{  asset('public/assets/select2/js/select2.min.js') }}"></script>
     <script src="{{  asset('public/assets/customjs/form-advanced.init.js') }}"></script>
+    <script src="{{ asset('public/assets/customjs/toothSignTooltips.js') }}?v=1"></script>
     @yield('javascript')
     <script>
         function checkNotifications() {
