@@ -101,15 +101,9 @@
 
                         <div class="mb-3">
                             <label class="form-label" for="country">Country</label>
-                            <input type="text"
-                                class="form-control @error('country') is-invalid @enderror"
-                                name="country"
-                                id="country"
-                                placeholder="Country"
-                                value="{{ old('country', $user->country) }}">
-
+                            <x-country-select :selected="old('country', $user->country)" />
                             @error('country')
-                                <div class="invalid-feedback">{{ $message }}</div>
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
                             @enderror
                         </div>
 

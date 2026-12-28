@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\Rule;
+use App\Support\Countries;
 use Illuminate\Support\Facades\File;
 use Stripe\RequestTelemetry;
 
@@ -84,7 +85,7 @@ class UserController extends Controller
             'shipping_address'=>'required',
             'postal_code'=>'required',
             'city'=>'required',
-            'country'=>'required',
+            'country' => Countries::rules(),
             'password' =>
             [
                 'required',
@@ -176,7 +177,7 @@ class UserController extends Controller
             'shipping_address'=>'required',
             'postal_code'=>'required',
             'city'=>'required',
-            'country'=>'required',
+            'country' => Countries::rules(DB::table('users')->where('id', $id)->value('country')),
             'email' => [
                 'required',
                 'email',
@@ -240,7 +241,7 @@ class UserController extends Controller
             'shipping_address'=>'required',
             'postal_code'=>'required',
             'city'=>'required',
-            'country'=>'required',
+            'country' => Countries::rules(DB::table('users')->where('id', $id)->value('country')),
             'email' => [
                 'required',
                 'email',

@@ -1278,6 +1278,38 @@
             closeOnSelect: false
         });
 
+        // Searchable country picker (components/country-select.blade.php)
+        // Search matches the country name, or the start of a short/other name (UK, USA, Holland ...)
+        let countryTerm = '';
+        function countryAliases(data) {
+            return ((data.element && data.element.getAttribute('data-aliases')) || '').split('|');
+        }
+        function matchCountry(params, data) {
+            countryTerm = $.trim(params.term || '').toLowerCase();
+            const match = $.fn.select2.defaults.defaults.matcher(params, data);
+            if (match || !countryTerm) {
+                return match;
+            }
+            return countryAliases(data).some(alias => alias.startsWith(countryTerm)) ? data : null;
+        }
+        // Exact short names first, so "UK" + Enter picks United Kingdom, not Ukraine
+        function sortCountries(results) {
+            if (!countryTerm) {
+                return results;
+            }
+            const isExact = data => countryAliases(data).includes(countryTerm);
+            return results.filter(isExact).concat(results.filter(data => !isExact(data)));
+        }
+        $('.country-select').each(function () {
+            $(this).select2({
+                matcher: matchCountry,
+                sorter: sortCountries,
+                width: '100%',
+                placeholder: $(this).data('placeholder') || 'Select country',
+                allowClear: false
+            });
+        });
+
         function selectPlan(plan) {
             // Reset all plans
             document.querySelectorAll('.plan-box').forEach(p => {
