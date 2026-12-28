@@ -275,7 +275,7 @@
                                         </td>
                                         <td class="text-nowrap">
                                             @if($patient->is_completed == 1)
-                                            {{date("Y-m-d", strtotime($patient->treatment_plan_duration))}}
+                                            {{date("Y-m-d", strtotime($patient->expiry_date ?? $patient->treatment_plan_duration))}}
                                             @else
                                             @if(@$patient->cancellation_date)
                                             {{date("Y-m-d", strtotime("-1 day", strtotime(date("Y-m-d",

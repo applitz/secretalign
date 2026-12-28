@@ -71,7 +71,7 @@ class StripeCheckout extends Controller
                 $order_id = @DB::table('orders')->where('treatment_plan_id', $treatment_plan->id)->where('is_deleted', 0)->first()->id;
                 if (@$order_id) {
                     $calculation = new \App\Http\Services\PriceCalculation();
-                    $amount = $calculation->calc(Auth::user()->tier, $treatment_plan);
+                    $amount = $calculation->calc(\App\Support\DoctorTier::current(Auth::user()), $treatment_plan);
                     $stripe = self::setApiKey();
                     $payment_id = DB::table('payments')->insertGetId([
                         "order_id" => $order_id,

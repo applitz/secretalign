@@ -15,7 +15,7 @@
             @if ($patient->is_treatment_submitted == 1 && $patient->is_completed == 0)
                 @php
                     $calculation = new \App\Http\Services\PriceCalculation();
-                    $final_deposit = $calculation->calc(Auth::user()->tier, $patient);
+                    $final_deposit = $calculation->calc(\App\Support\DoctorTier::current(Auth::user()), $patient);
 
                 @endphp
                 @if ($final_deposit != 0)

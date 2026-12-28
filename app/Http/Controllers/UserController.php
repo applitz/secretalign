@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\Rule;
 use App\Support\Countries;
+use App\Support\DoctorTier;
 use Illuminate\Support\Facades\File;
 use Stripe\RequestTelemetry;
 
@@ -97,6 +98,7 @@ class UserController extends Controller
             ],
             'confirm_password' => 'required | same:password',
             'staff' => 'required_if:role,doctor',
+            'tier' => ['nullable', Rule::in(DB::table('tiers')->pluck('id')->push('auto'))],
         ], [
             'password.regex' => 'Invalid password format. Must contain at least one lowercase letter and must contain at least one digit.',
             'staff.required_if' => 'Please select a staff member.',
@@ -118,11 +120,7 @@ class UserController extends Controller
             if (Auth::user()->role == 'rep') {
                 $role = 'doctor';
             }
-            $tier = 0;
-            if($role == 'doctor'){
-                $tier = @$request->input('tier') ? $request->input('tier') : 1;
-            }
-            $latest = DB::table('users')->insert([
+            $userId = DB::table('users')->insertGetId([
                 'first_name' => $first_name,
                 'last_name' => $last_name,
                 'role' => $role,
@@ -136,10 +134,13 @@ class UserController extends Controller
                 "country" => $country,
                 "vat" => $vat,
                 "registered_by" => Auth::user()->id,
-                "tier" => $tier,
+                "tier" => 0,
                 "staff_id" => $staff_id,
                 "advisor_price" => $request->input('advisor_price'),
             ]);
+            if ($role == 'doctor') {
+                DoctorTier::save($userId, $request->input('tier'));
+            }
             return redirect('/users/view')->with('success', 'New User Registered.');
         }
         return \redirect()->back();
@@ -248,6 +249,7 @@ class UserController extends Controller
                 Rule::unique('users', 'email')->ignore($id)
             ],
             'staff' => 'required_if:role,doctor',
+            'tier' => ['nullable', Rule::in(DB::table('tiers')->pluck('id')->push('auto'))],
         ]);
         if ($validated) {
             $first_name = $request->input('first_name');
@@ -268,9 +270,7 @@ class UserController extends Controller
                 "advisor_price" => $request->input('advisor_price')
             ]);
             if (DB::table('users')->where('role', 'doctor')->where('id', $id)->exists()) {
-                DB::table('users')->where('id', $id)->update([
-                    "tier" => @$request->input('tier') ? $request->input('tier') : 1,
-                ]);
+                DoctorTier::save($id, $request->input('tier'));
             }
             if (Auth::user()->role == 'superadmin') {
                 DB::table('users')->where('id', $id)->update([

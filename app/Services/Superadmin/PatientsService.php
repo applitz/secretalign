@@ -4,6 +4,7 @@ namespace App\Services\Superadmin;
 
 use App\Services\CommonFunction;
 use App\Support\PatientListFilters;
+use App\Support\TreatmentDuration;
 use App\Models\Patients;
 use App\Models\PatientTreatmentPlan;
 use App\Models\Patients_treatment_plans;
@@ -276,6 +277,7 @@ class PatientsService extends CommonFunction
         if ($patient) {
             $patient->status = 'Shipped';
             $patient->shipping_date_time = date('Y-m-d H:i:s', strtotime($request->shipping_date));
+            $patient->expiry_date = TreatmentDuration::recordShipment($patient->id, $request->shipping_date);
             $patient->save();
             return response()->json(['success' => true, 'message' => 'Patient status updated successfully']);
         }

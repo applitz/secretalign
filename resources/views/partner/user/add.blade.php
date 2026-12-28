@@ -179,8 +179,9 @@
                     <div class="mb-3" id="doctorTier">
                         <label for="tier">Tier</label>
                         <select class="form-select @error('tier') is-invalid @enderror" name="tier" id="tier">
+                            <option value="auto" @if (old('tier', 'auto') == 'auto') selected @endif>Automatic (by cases per year)</option>
                             @foreach ($tiers as $tier)
-                                <option value="{{ $tier->id }}">
+                                <option value="{{ $tier->id }}" @if (old('tier') == $tier->id) selected @endif>
                                     {{ $tier->tier_name }}
                                 </option>
                             @endforeach

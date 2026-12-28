@@ -1131,7 +1131,7 @@ class PatientOverview extends Controller
                     "case_holder" => 'doctor',
                     'previous_case_holder' => 'staff',
                     'status' => 'Shipped',
-                    'expiry_date' => getExpriyDateForNewPlaFromTreatmentPlanId($treatment_plan->id, date("Y-m-d H:i:s")),
+                    'expiry_date' => \App\Support\TreatmentDuration::recordShipment($treatment_plan->id, date("Y-m-d H:i:s")),
                     'is_completed' => 1,
                 ]);
 
@@ -1211,7 +1211,7 @@ class PatientOverview extends Controller
                     'previous_case_holder' => 'staff',
                     'is_completed' => 1,
                     'status' => 'Shipped',
-                    'expiry_date' => getExpriyDateForNewPlaFromTreatmentPlanId($treatment_plan->id, date("Y-m-d H:i:s")),
+                    'expiry_date' => \App\Support\TreatmentDuration::recordShipment($treatment_plan->id, date("Y-m-d H:i:s")),
                 ]);
                 $task_service = (new TaskService($treatment_plan_id));
                 // $task_id = $task_service->create_task_withoutMail("doctor", "Review Tracking Nr." . $treatment_plan->phase, $treatment_plan->user_id, $comment, "staff", "doctor", $attachments); //comment from staff to lab
@@ -1318,7 +1318,7 @@ class PatientOverview extends Controller
                     "case_holder" => 'doctor',
                     'previous_case_holder' => 'staff',
                     'status' => 'Shipped',
-                    'expiry_date' => getExpriyDateForNewPlaFromTreatmentPlanId($treatment_plan->id, date("Y-m-d H:i:s")),
+                    'expiry_date' => \App\Support\TreatmentDuration::recordShipment($treatment_plan->id, date("Y-m-d H:i:s")),
                     'is_completed' => 1,
                 ]);
                 $patient_id = $treatment_plan->patient_id;
@@ -1410,7 +1410,7 @@ class PatientOverview extends Controller
                     "case_holder" => 'doctor',
                     'previous_case_holder' => 'staff',
                     'is_completed' => 1,
-                    'expiry_date' => getExpriyDateForNewPlaFromTreatmentPlanId($treatment_plan->id, date("Y-m-d H:i:s")),
+                    'expiry_date' => \App\Support\TreatmentDuration::recordShipment($treatment_plan->id, date("Y-m-d H:i:s")),
                     'status' => 'Shipped',
                 ]);
                 $task_service = (new TaskService($treatment_plan_id));
@@ -1569,7 +1569,7 @@ class PatientOverview extends Controller
                     "case_holder" => 'doctor',
                     'previous_case_holder' => 'staff',
                     'is_completed' => 1,
-                    'expiry_date' => getExpriyDateForNewPlaFromTreatmentPlanId($treatment_plan->id, date("Y-m-d H:i:s")),
+                    'expiry_date' => \App\Support\TreatmentDuration::recordShipment($treatment_plan->id, date("Y-m-d H:i:s")),
                     'status' => 'Shipped',
                 ]);
                 $task_service = (new TaskService($treatment_plan_id));
@@ -2763,11 +2763,13 @@ class PatientOverview extends Controller
                 if ($task_id != null) {
 
                     $calculation = new \App\Http\Services\PriceCalculation();
-                    $amount = $calculation->calc(Auth::user()->tier, $treatment_plan);
+                    $tier = \App\Support\DoctorTier::current(Auth::user());
+                    $amount = $calculation->calc($tier, $treatment_plan);
                     $timestamp = date("Y-m-d H:i:s");
 
                     DB::table('orders')->where('id', $order_id)->update([
                         "deposit" => $amount,
+                        "tier_id" => $tier,
                         "datetime" => $timestamp,
                         "status" => 'completed'
                     ]);
@@ -2785,7 +2787,7 @@ class PatientOverview extends Controller
                         ]);
                     }
 
-                    $treatment_plan_duration = $this->treatment_plan_duration($timestamp, $treatment_plan->aligner_steps, $treatment_plan->phase, $treatment_plan->pricing_package, $treatment_plan->patient_id, $treatment_plan->confidence_package_duration);
+                    $treatment_plan_duration = \App\Support\TreatmentDuration::endDate($treatment_plan->id, $timestamp);
 
                     $task_id = DB::table('tasks')->where('treatment_plan_id', $treatment_plan->id)->orderBy('id', 'desc')->first();
 
@@ -2804,6 +2806,7 @@ class PatientOverview extends Controller
                             "previous_case_holder" => "doctor",
                         ]);
                     }
+                    \App\Support\DoctorTier::refresh(Auth::id());
                     $patient_id = $treatment_plan->patient_id;
                     $doctor_id = DB::table('patients')->where('id', $patient_id)->first();
                     $routes = DB::table('users')->where('id', $doctor_id->user_id)->pluck("email")->toArray();
@@ -2835,51 +2838,6 @@ class PatientOverview extends Controller
             }
         }
         return response()->json();
-    }
-
-    protected function treatment_plan_duration($timestamp, $steps, $phase, $pricing_package, $patient_id, $confidence_package_duration)
-    {
-        if ($pricing_package == 'AL-SECRET-CONFIDENCE') { //3 years duration fixed for all cases
-            if ($phase == 1) {
-                $currentTimestamp = $timestamp;
-                $currentDateTime = new DateTime($currentTimestamp);
-                $currentDateTime->modify('+3.5 years');
-                $threeYearsLaterTimestamp = $currentDateTime->format('Y-m-d H:i:s');
-                DB::table('patients')->where('id', $patient_id)->update([
-                    "confidence_package_duration" => $threeYearsLaterTimestamp,
-                ]);
-                return $threeYearsLaterTimestamp;
-            }
-            return $confidence_package_duration;
-        }
-        $additional_time = 12;
-        if ($steps > 20) {
-            $additional_time = 24;
-        }
-        // if ($phase > 1) {
-        //     $additional_time = 12;
-        // }
-        // Assuming you have the date completed in the format Y-m-d H:i:s
-        $dateCompleted = $timestamp;
-        $periodInWeeks = ($steps * 2) + $additional_time;
-
-        // Create a DateTime object for the date completed
-        $dateTime = new DateTime($dateCompleted);
-
-        // Calculate the number of days equivalent to the given number of weeks
-        $periodInDays = $periodInWeeks * 7;
-
-        // Create a DateInterval object for the specified number of days
-        $interval = new DateInterval('P' . $periodInDays . 'D');
-
-        // Add the interval to the original date
-        $dateTime->add($interval);
-
-        // Format the resulting date
-        $duration = $dateTime->format('Y-m-d H:i:s');
-
-        // Output the duration
-        return $duration;
     }
 
     public function print_picture($patient_id, $file_name)

@@ -2189,7 +2189,7 @@ if($pending_nemo_sync->fl_lateral_ceph_synced == 1) {
                 @if ($patient->is_treatment_submitted == 1)
                 @php
                 $calculation = new \App\Http\Services\PriceCalculation();
-                $final_deposit = $calculation->calc(Auth::user()->tier, $patient);
+                $final_deposit = $calculation->calc(\App\Support\DoctorTier::current(Auth::user()), $patient);
 
                 @endphp
 

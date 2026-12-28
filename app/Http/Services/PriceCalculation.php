@@ -7,12 +7,35 @@ use Illuminate\Support\Facades\DB;
 
 class PriceCalculation
 {
+    // Paid Smart Select refinements: [up to this many aligners, single, dual]
+    private const REFINEMENT_PRICES = [
+        [10, 149, 199],
+        [20, 249, 299],
+        [PHP_INT_MAX, 349, 399],
+    ];
+
+    /**
+     * Price of a Smart Select refinement (phase 2 and onwards).
+     * The first refinement is included with Smart Select 20, 30 and infinite.
+     */
+    public static function refinementPrice($firstPlanSteps, $phase, $alignerSteps, $dual)
+    {
+        if ($phase == 2 && $firstPlanSteps > 10) {
+            return 0;
+        }
+        foreach (self::REFINEMENT_PRICES as [$upTo, $single, $both]) {
+            if ($alignerSteps <= $upTo) {
+                return $dual ? $both : $single;
+            }
+        }
+    }
+
     public function calc($tier, $patient)
     {
         if($patient->treatment_type == 2){
             $user_tier = DB::table('tiers')->where('id', $tier)->first();
             $patient_id = $patient->patient_id;
-            $treatment_plan1 = DB::table('p_treatment_plans')->where('patient_id', $patient_id)->first();
+            $treatment_plan1 = DB::table('p_treatment_plans')->where('patient_id', $patient_id)->where('phase', 1)->first();
             if($patient->pricing_package == 'AL-SECRET-SELECT') { //user preferred package
                 $aligner_steps = $patient->aligner_steps;
                 $one_jaw_aligners = 'one_jaw_price_10';
@@ -54,13 +77,12 @@ class PriceCalculation
                     return $final_deposit;
                 }
 
-                if($treatment_plan1->aligner_steps>20) {
-                    if($patient->phase > 2) {
-                        return (22 * $patient->aligner_steps) + 100;//phase 3 and onwards price calc
-                    }
-                    return 0;
-                }
-                return (22 * $patient->aligner_steps) + 100; //phase 2 and onwards price calc
+                return self::refinementPrice(
+                    $treatment_plan1->aligner_steps,
+                    $patient->phase,
+                    $patient->aligner_steps,
+                    $patient->treat_upper_arch == 1 && $patient->treat_lower_arch == 1
+                );
             } else if($patient->pricing_package == 'AL-SECRET-CONFIDENCE') {
                 if($patient->phase == 1) {//phase 1 calc
                     $two_jaw_price = $user_tier->two_jaw_price_confidence;

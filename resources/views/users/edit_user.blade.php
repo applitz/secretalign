@@ -158,13 +158,20 @@
 
                         <div class="mb-3" id="doctorTier">
                             <label for="tier">Tier</label>
+                            @php
+                                $selectedTier = old('tier', $user->auto_tier ? 'auto' : $user->tier);
+                                $casesLastYear = \App\Support\DoctorTier::casesLastYear($user->id);
+                                $automaticTier = $tiers->firstWhere('id', \App\Support\DoctorTier::automatic($user->id));
+                            @endphp
                             <select class="form-select @error('tier') is-invalid @enderror" name="tier" id="tier">
+                                <option value="auto" @if ($selectedTier == 'auto') selected @endif>Automatic (by cases per year): {{ $automaticTier->tier_name }}</option>
                                 @foreach ($tiers as $tier)
-                                <option value="{{ $tier->id }}" @if ($user->tier == $tier->id) selected @endif>{{
+                                <option value="{{ $tier->id }}" @if ($selectedTier == $tier->id) selected @endif>{{
                                     $tier->tier_name }}
                                 </option>
                                 @endforeach
                             </select>
+                            <small class="text-muted">{{ $casesLastYear }} new {{ $casesLastYear == 1 ? 'case' : 'cases' }} approved in the last 12 months. Choose a tier to set it by hand.</small>
                         </div>
 
                         <div class="mb-3" id="staffDiv">

@@ -129,7 +129,7 @@ class OrderController extends Controller
                 $join->on("u.id", "=", "o.user_id");
             })
             ->Join("tiers as t", function ($join) {
-                $join->on("u.tier", "=", "t.id");
+                $join->on(DB::raw("COALESCE(o.tier_id, u.tier)"), "=", "t.id");
             })
             ->select(
                 "o.*",
