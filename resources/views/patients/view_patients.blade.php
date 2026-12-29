@@ -103,12 +103,7 @@
                               <select
                                  class="form-select form-select-sm mySelect2"
                                  id="organizerSingle"
-                                 name="doctor"
-                                 data-choices='{
-                                 "searchEnabled": true,
-                                 "removeItemButton": false,
-                                 "placeholderValue": "Select doctor..."
-                                 }'>
+                                 name="doctor">
                                  <option value="">Select doctor...</option>
                                  @foreach ($doctors as $doctor)
                                  <option value="{{ $doctor->id }}" {{ request('doctor') == $doctor->id ? 'selected' : '' }}>
@@ -190,8 +185,8 @@
                               <th scope="col"><a
                                  href="javascript:void(0);">Package</a></th>
                               @if (!empty($showListFilters))
-                              <th scope="col">Country</th>
-                              <th scope="col">Treatment Plan</th>
+                              <th scope="col"><a href="javascript:void(0);">Country</a></th>
+                              <th scope="col"><a href="javascript:void(0);">Treatment Plan</a></th>
                               @endif
                               {{--
                               <th scope="col">Lab</th>

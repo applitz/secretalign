@@ -68,13 +68,26 @@
             #users-list {
                 width: 100% !important;
             }
-            /* Hide horizontal scrollbar */
             .dataTables_wrapper {
                 overflow-x: hidden;
             }
 
+            /* Wide tables scroll sideways; keep the scrollbar visible (macOS hides it by default) */
             div.dataTables_wrapper div.dataTables_scrollBody {
-                overflow-x: hidden !important;
+                overflow-x: auto !important;
+            }
+            .dataTables_scrollBody::-webkit-scrollbar,
+            .table-rep-plugin .table-responsive::-webkit-scrollbar {
+                height: 10px;
+            }
+            .dataTables_scrollBody::-webkit-scrollbar-track,
+            .table-rep-plugin .table-responsive::-webkit-scrollbar-track {
+                background: #eef1f4;
+            }
+            .dataTables_scrollBody::-webkit-scrollbar-thumb,
+            .table-rep-plugin .table-responsive::-webkit-scrollbar-thumb {
+                background: #1C8484;
+                border-radius: 5px;
             }
             body[data-layout=detached] #layout-wrapper::before {
                 height: 165px;
